@@ -1,4 +1,4 @@
-package menu
+package input
 
 func TrimSpaces(message string) string {
 	//adding to message two marks

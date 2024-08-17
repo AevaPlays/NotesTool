@@ -1,4 +1,4 @@
-package shownote
+package actions
 
 import (
 	"bufio"

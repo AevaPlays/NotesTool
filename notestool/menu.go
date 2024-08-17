@@ -1,24 +1,25 @@
-package menu
+package main
 
 import (
 	"fmt"
-	shownote "notestool/show_notes"
+	"notestool/actions"
+	"notestool/input"
 )
 
 func Menu() {
 
-fmt.Println("Welcome to the notes tool!")
-  
-fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
+	fmt.Println("Welcome to the notes tool!")
 
-	sel_operation := Scanner()
+	fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
+
+	sel_operation := input.Scanner()
 
 	switch sel_operation {
 
 	case "1":
 
 		fmt.Println("Notes:")
-		shownote.ShowNotes("myfile")
+		actions.ShowNotes("myfile")
 
 	case "2":
 

@@ -1,38 +1,41 @@
 package main
 
-import (
-	"fmt"
-	addnote "notestool/add_note"
-	shownotes "notestool/show_notes"
-	"os"
-)
+import "notestool/actions"
 
 func main() {
-	var sel_operation int
 
-	fmt.Println("Welcome to the notes tool!")
-	
-	fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
-	fmt.Scan(&sel_operation)
+	collectionName := "myfile"
 
-	switch sel_operation{
+	actions.ShowNotes(collectionName)
+	actions.AddNote("Check", collectionName)
 
-		case 1:
-			//show notes
-			fmt.Println("Notes:")
-			//call add_note function
+	// var sel_operation int
 
-		case 2:
-			//add notes
-			fmt.Println("Enter the note text:")
-			//call show_note function
+	// fmt.Println("Welcome to the notes tool!")
 
-		case 3:
-			//delete notes
-			fmt.Println("Enter the number of note to remove or 0 to cancel:")
-			//call delete_note function
+	// fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
+	// fmt.Scan(&sel_operation)
 
-		default:
+	// switch sel_operation {
 
-			//exit
-			break
+	// case 1:
+	// 	//show notes
+	// 	fmt.Println("Notes:")
+	// 	//call add_note function
+
+	// case 2:
+	// 	//add notes
+	// 	fmt.Println("Enter the note text:")
+	// 	//call show_note function
+
+	// case 3:
+	// 	//delete notes
+	// 	fmt.Println("Enter the number of note to remove or 0 to cancel:")
+	// 	//call delete_note function
+
+	// default:
+
+	// 	//exit
+	// 	break
+	// }
+}

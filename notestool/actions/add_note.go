@@ -1,4 +1,4 @@
-package addnote
+package actions
 
 import (
 	"fmt"
