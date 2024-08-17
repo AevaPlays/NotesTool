@@ -3,8 +3,8 @@ package main
 import (
 	"fmt"
 	addnote "notestool/add_note"
-	deletenote "notestool/delete_note"
 	shownotes "notestool/show_notes"
+	"os"
 )
 
 // func printLastNLines(lines []string, num int) []string {
@@ -16,14 +16,14 @@ import (
 // }
 
 func main() {
-	collectionName := "myfile"
+	collectionName := os.Args[1]
 
 	shownotes.ShowNotes(collectionName)
 
 	addnote.AddNote("Hello my friends", collectionName)
 
 	fmt.Println()
-	shownotes.ShowNotes(collectionName)
+	// shownotes.ShowNotes(collectionName)
 	deletenote.DeleteNote(collectionName, 3)
 }
 

@@ -2,5 +2,5 @@ First note.
 Hello my friends 1
 Hello my friends 2
 Hello my friends 3
-Hello my friends 4
+Hello my friends
 Hello my friends

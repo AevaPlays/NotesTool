@@ -3,7 +3,6 @@ package deletenote
 import (
 	"bufio"
 	"fmt"
-	"log"
 	"os"
 )
 
@@ -36,13 +35,17 @@ func DeleteNote(collectionName string, noteNumber int) {
 		fmt.Println("Error reading file:", err)
 	}
 
-	data := []byte(lines)
-	err := os.WriteFile(filepath, data, 0777)
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println("file written successfully.")
+	// file, err := os.Create(filepath)
+	// if err != nil {
+	// 	return err
+	// }
+	defer file.Close()
 
+	w := bufio.NewWriter(file)
+	for _, line := range lines {
+		fmt.Fprintln(w, line)
+	}
+	// return w.Flush()
 }
 
 // package main
