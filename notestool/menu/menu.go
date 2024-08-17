@@ -41,7 +41,7 @@ Notes:
 	fmt.Println("Welcome to the notes tool!")
 	
 	fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
-	fmt.Scan(sel_operation)
+	fmt.Scan(&sel_operation)
 
 	switch sel_operation{
 
