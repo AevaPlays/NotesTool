@@ -32,8 +32,15 @@ func main() {
 		//deleteNote()
 		// if 0 again continue
 
-	default:
+	case "4":
 		break
+
+	case "help":
+		ftm.Println("Navigate the menu using numbers to view, add, or delete notes. Press 4 to exit.")
+
+	default:
+		//error message
+		fmt.Println("Error: Invalid input.")
 		
 	}
 }
