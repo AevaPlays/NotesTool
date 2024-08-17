@@ -8,31 +8,32 @@ import (
 )
 
 func main() {
-	var sel_operation int
-
-	fmt.Println("Welcome to the notes tool!")
 	
+	fmt.Println("Welcome to the notes tool!")
 	fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
-	fmt.Scan(&sel_operation)
+	sel_operation := Scanner()
 
-	switch sel_operation{
+	switch sel_operation {
 
-		case 1:
-			//show notes
-			fmt.Println("Notes:")
-			//call add_note function
+	case "1":
 
-		case 2:
-			//add notes
-			fmt.Println("Enter the note text:")
-			//call show_note function
+		fmt.Println("Notes:")
+		shownote.ShowNotes("myfile")
 
-		case 3:
-			//delete notes
-			fmt.Println("Enter the number of note to remove or 0 to cancel:")
-			//call delete_note function
+	case "2":
 
-		default:
+		fmt.Println("Enter the note text:")
+		//scanner
+		//addNote(message, myfile)
 
-			//exit
-			break
+	case "3":
+
+		fmt.Println("Enter the number of note to remove or 0 to cancel:")
+		//deleteNote()
+		// if 0 again continue
+
+	default:
+		break
+		
+	}
+}
