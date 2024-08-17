@@ -1,5 +1,6 @@
 package addnote
 
-func CreateCollection() {
-	//function that creates the file
+func CreateCollection(name string) {
+	// do not think it is needed
+
 }

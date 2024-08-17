@@ -3,6 +3,10 @@ package menu
 import "fmt"
 
 func Menu() {
+
+	//variables with strings and menu logig with inputs
+	//Amira
+
 /*Welcome to the notes tool!
 
 Select operation:
