@@ -1,0 +1,43 @@
+
+// import (
+// 	"fmt"
+// 	"notestool/actions"
+// 	"notestool/input"
+// 	"os"
+// )
+
+// func Menu() {
+
+// 	collectionName := os.Args[1]
+
+// 	fmt.Println("Welcome to the notes tool!")
+
+// 	fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
+
+// 	sel_operation := input.Scanner()
+
+// 	switch sel_operation {
+
+// 	case "1":
+
+// 		fmt.Println("Notes:")
+// 		actions.ShowNotes(collectionName)
+
+// 	case "2":
+
+// 		fmt.Println("Enter the note text:")
+// 		message := input.Scanner()
+// 		actions.AddNote(message, collectionName)
+
+// 	case "3":
+// 		var noteNumber int
+// 		fmt.Println("Enter the number of note to remove or 0 to cancel:")
+// 		fmt.Sscanf(input.Scanner(), "%d", &noteNumber)
+// 		actions.DeleteNote(collectionName, noteNumber)
+
+// 	default:
+
+// 		break
+
+// 	}
+// }

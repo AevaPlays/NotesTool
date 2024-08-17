@@ -2,6 +2,7 @@ package actions
 
 import (
 	"fmt"
+	"notestool/utils"
 	"os"
 )
 
@@ -15,11 +16,14 @@ func AddNote(message, collectionName string) {
 
 	defer file.Close()
 
-	msg := []byte(message)
+	// need to add filter for first note
+	msg := []byte(message + "\n")
 	_, err = file.Write(msg)
 	if err != nil {
 		fmt.Println("Can not create, good bye!")
 	}
+	utils.Clear()
+	fmt.Println("\nNote added succesfully")
+	fmt.Println()
 
-	fmt.Println("Note added succesfully")
 }

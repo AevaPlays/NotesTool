@@ -1,46 +1,59 @@
 package main
 
-import "notestool/actions"
+import (
+	"fmt"
+	"notestool/actions"
+	"notestool/input"
+	"notestool/utils"
+	"os"
+)
 
 func main() {
 
-	collectionName := "myfile"
+	args := os.Args[1:]
+	var collectionName string
+	for _, x := range args {
+		collectionName += x + "_"
+	}
+	collectionName = collectionName[:len(collectionName)-1]
 
-	actions.AddNote("Delete func works", collectionName)
+	utils.Clear()
+	fmt.Println("Welcome to the notes tool!")
+	fmt.Println()
+	for {
+		fmt.Printf("Select operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.\n")
 
-	actions.ShowNotes(collectionName)
+		sel_operation := input.Scanner()
 
-	actions.DeleteNote(collectionName, 6)
+		switch sel_operation {
 
-	actions.ShowNotes(collectionName)
+		case "1":
 
-	// var sel_operation int
+			fmt.Println("Notes:")
+			actions.ShowNotes(collectionName)
 
-	// fmt.Println("Welcome to the notes tool!")
+		case "2":
+			utils.Clear()
+			fmt.Println("Enter the note text:")
+			message := input.Scanner()
+			actions.AddNote(message, collectionName)
 
-	// fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
-	// fmt.Scan(&sel_operation)
+		case "3":
+			var noteNumber int
+			utils.Clear()
+			fmt.Println("Enter the number of note to remove or 0 to cancel:")
+			fmt.Sscanf(input.Scanner(), "%d", &noteNumber)
+			actions.DeleteNote(collectionName, noteNumber)
 
-	// switch sel_operation {
+		case "4":
 
-	// case 1:
-	// 	//show notes
-	// 	fmt.Println("Notes:")
-	// 	//call add_note function
+			return
 
-	// case 2:
-	// 	//add notes
-	// 	fmt.Println("Enter the note text:")
-	// 	//call show_note function
+		default:
+			utils.Clear()
+			fmt.Print("\nWrong choise. try again!\n")
+			fmt.Println()
+		}
 
-	// case 3:
-	// 	//delete notes
-	// 	fmt.Println("Enter the number of note to remove or 0 to cancel:")
-	// 	//call delete_note function
-
-	// default:
-
-	// 	//exit
-	// 	break
-	// }
+	}
 }

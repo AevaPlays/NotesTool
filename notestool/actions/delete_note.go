@@ -3,18 +3,18 @@ package actions
 import (
 	"bufio"
 	"fmt"
-	"log"
+	"notestool/utils"
 	"os"
 )
 
 func DeleteNote(collectionName string, noteNumber int) {
 
-	errorMessage := fmt.Sprintf("Collection %v does not exist.\n", collectionName)
+	// errorMessage := fmt.Sprintf("Collection %v does not exist.\nAdd a note to create.\n", collectionName)
 
 	filepath := collectionName + ".txt"
-	file, err := os.Open(filepath)
-	if err != nil {
-		fmt.Println(errorMessage)
+	file, errOpen := os.Open(filepath)
+	if errOpen != nil {
+		NotExist(collectionName)
 		return
 	}
 	defer file.Close()
@@ -28,20 +28,26 @@ func DeleteNote(collectionName string, noteNumber int) {
 		}
 		lineNumber++
 	}
-	if err := scanner.Err(); err != nil {
-		fmt.Println("Error reading file:", err)
+	if errScan := scanner.Err(); errScan != nil {
+		fmt.Println("Error reading file:", errScan)
 	}
 
-	var doc string
+	var newLines string
 	for _, line := range lines {
-		doc += line + "\n"
+		newLines += line + "\n"
 	}
 	var data []byte
-	data = append(data, []byte(doc)...)
+	data = append(data, []byte(newLines)...)
 
 	errWrite := os.WriteFile(filepath, data, 0777)
 	if errWrite != nil {
-		log.Fatal(err)
+		fmt.Println("Oops, can't rewrite it. Becouse: ", errWrite)
 	}
+	utils.Clear()
 	fmt.Printf("Note %0*d deleted succesfully.\n", 3, noteNumber)
+	fmt.Println()
+	if len(data) == 0 { //to remove emty collection
+		fmt.Printf("It was the last note. Collection %v is empty.\n", collectionName)
+	}
+
 }

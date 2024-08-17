@@ -3,18 +3,17 @@ package actions
 import (
 	"bufio"
 	"fmt"
+	"notestool/utils"
 	"os"
 )
 
 func ShowNotes(collectionName string) {
-
-	//probably we do not need that message
-	errorMessage := fmt.Sprintf("Collection %v does not exist.\n", collectionName)
+	utils.Clear()
 
 	filepath := collectionName + ".txt"
 	file, err := os.Open(filepath)
 	if err != nil {
-		fmt.Println(errorMessage)
+		NotExist(collectionName)
 		return
 	}
 	defer file.Close()
@@ -31,6 +30,11 @@ func ShowNotes(collectionName string) {
 
 	// print the last 3 lines of the file
 	// printLastNLines := printLastNLines(lines, 5)
+	if len(lines) == 0 {
+		fmt.Println("Collection is empty.")
+		fmt.Println()
+		return
+	}
 	for i, line := range lines {
 		number := fmt.Sprintf("%0*d - ", 3, i+1)
 		fmt.Println(number + line)
