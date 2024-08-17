@@ -19,6 +19,8 @@ func main() {
 
 		fmt.Println("Notes:")
 		shownote.ShowNotes("myfile")
+		//fmt.Print("\033[H\033[2J")
+		//clears entire terminal, working on a way to not remove EVERYTHING
 
 	case "2":
 
