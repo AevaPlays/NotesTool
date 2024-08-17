@@ -24,6 +24,34 @@ func main() {
 	fmt.Println()
 	shownotes.ShowNotes(collectionName)
 	// deletenote.DeleteNote(collectionName, 3)
+
+	var sel_operation int
+
+	fmt.Println("Welcome to the notes tool!")
+	
+	fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
+	fmt.Scan(&sel_operation)
+
+	switch sel_operation{
+
+		case 1:
+
+			//show notes
+
+		case 2:
+
+			//add notes
+
+		case 3:
+
+			//delete notes
+
+		default:
+
+			//exit
+			break
+
+	}
 }
 
 // $ ./notestool testtag
