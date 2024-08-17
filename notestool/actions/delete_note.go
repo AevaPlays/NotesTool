@@ -8,8 +8,9 @@ import (
 )
 
 func DeleteNote(collectionName string, noteNumber int) {
-
-	// errorMessage := fmt.Sprintf("Collection %v does not exist.\nAdd a note to create.\n", collectionName)
+	if noteNumber == 0 {
+		return
+	}
 
 	filepath := collectionName + ".txt"
 	file, errOpen := os.Open(filepath)
@@ -44,10 +45,13 @@ func DeleteNote(collectionName string, noteNumber int) {
 		fmt.Println("Oops, can't rewrite it. Becouse: ", errWrite)
 	}
 	utils.Clear()
-	fmt.Printf("Note %0*d deleted succesfully.\n", 3, noteNumber)
-	fmt.Println()
+
 	if len(data) == 0 { //to remove emty collection
-		fmt.Printf("It was the last note. Collection %v is empty.\n", collectionName)
+		fmt.Printf("Collection %v is empty now.\n", collectionName)
+		fmt.Println()
+	} else {
+		fmt.Printf("Note %0*d deleted succesfully.\n", 3, noteNumber)
+		fmt.Println()
 	}
 
 }

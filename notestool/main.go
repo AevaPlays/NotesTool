@@ -17,6 +17,9 @@ func main() {
 	}
 	collectionName = collectionName[:len(collectionName)-1]
 
+	// utils.Clear()
+	//password create or password check
+
 	utils.Clear()
 	fmt.Println("Welcome to the notes tool!")
 	fmt.Println()
@@ -42,7 +45,7 @@ func main() {
 			var noteNumber int
 			utils.Clear()
 			fmt.Println("Enter the number of note to remove or 0 to cancel:")
-			fmt.Sscanf(input.Scanner(), "%d", &noteNumber)
+			fmt.Sscanf(input.Scanner(), "%d", &noteNumber) //add wrong input handler
 			actions.DeleteNote(collectionName, noteNumber)
 
 		case "4":

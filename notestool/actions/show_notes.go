@@ -37,7 +37,7 @@ func ShowNotes(collectionName string) {
 	}
 	for i, line := range lines {
 		number := fmt.Sprintf("%0*d - ", 3, i+1)
-		fmt.Println(number + line)
+		fmt.Println(number + utils.Reverse(line))
 		if i == len(lines)-1 {
 			fmt.Println()
 		}
