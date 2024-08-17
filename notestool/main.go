@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	addnote "notestool/add_note"
+	deletenote "notestool/delete_note"
 	shownotes "notestool/show_notes"
 )
 
@@ -23,7 +24,7 @@ func main() {
 
 	fmt.Println()
 	shownotes.ShowNotes(collectionName)
-	// deletenote.DeleteNote(collectionName, 3)
+	deletenote.DeleteNote(collectionName, 3)
 }
 
 // $ ./notestool testtag

@@ -1,28 +1,47 @@
 package deletenote
 
+import (
+	"bufio"
+	"fmt"
+	"log"
+	"os"
+)
+
 func DeleteNote(collectionName string, noteNumber int) {
-	//deletes note, not the file (or file as well?)
+	// deletes note, not the file (or file as well?)
 
-	// errorMessage := fmt.Sprintf("Collection %v does not exist.\n", collectionName)
+	errorMessage := fmt.Sprintf("Collection %v does not exist.\n", collectionName)
 
-	// filepath := collectionName + ".txt"
+	filepath := collectionName + ".txt"
 
-	// file, err := os.Open(filepath)
-	// if err != nil {
-	// 	fmt.Println(errorMessage)
-	// 	return
-	// }
-	// defer file.Close()
+	file, err := os.Open(filepath)
+	if err != nil {
+		fmt.Println(errorMessage)
+		return
+	}
+	defer file.Close()
 
-	// var lines []string
-	// scanner := bufio.NewScanner(file)
-	// for scanner.Scan() {
-	// 	lines = append(lines, scanner.Text()) //here we have to find specific line
-	// }
+	var lines []string
+	scanner := bufio.NewScanner(file)
 
-	// if err := scanner.Err(); err != nil {
-	// 	fmt.Println("Error reading file:", err)
-	// }
+	lineCount := 1
+	for scanner.Scan() {
+		if lineCount != noteNumber {
+			lines = append(lines, scanner.Text())
+		}
+		lineCount++
+	}
+
+	if err := scanner.Err(); err != nil {
+		fmt.Println("Error reading file:", err)
+	}
+
+	data := []byte(lines)
+	err := os.WriteFile(filepath, data, 0777)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("file written successfully.")
 
 }
 
