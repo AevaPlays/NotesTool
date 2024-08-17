@@ -1,70 +1,40 @@
 package menu
 
-import "fmt"
+import (
+	"fmt"
+	shownote "notestool/show_notes"
+)
 
 func Menu() {
 
-	//variables with strings and menu logic with inputs
-	//Amira
-	//I will add more once more functions are made
+fmt.Println("Welcome to the notes tool!")
+  
+fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
 
-/*Welcome to the notes tool!
+	sel_operation := Scanner()
 
-Select operation:
-1. Show notes.
-2. Add a note.
-3. Delete a note.
-4. Exit.
-1
+	switch sel_operation {
 
-1.
-Notes:
-001 - note one
-002 - note two
+	case "1":
 
-2. 
-Enter the note text:
-note three
+		fmt.Println("Notes:")
+		shownote.ShowNotes("myfile")
 
-Notes:
-001 - note one
-002 - note two
-003 - note three
+	case "2":
 
-3.
-Enter the number of note to remove or 0 to cancel:
-3
+		fmt.Println("Enter the note text:")
+		//scanner
+		//addNote(message, myfile)
 
-Notes:
-001 - note one
-002 - note two
-*/
+	case "3":
 
+		fmt.Println("Enter the number of note to remove or 0 to cancel:")
+		//deleteNote()
+		// if 0 again continue
 
-	var sel_operation int
+	default:
 
-	fmt.Println("Welcome to the notes tool!")
-	
-	fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
-	fmt.Scan(&sel_operation)
-
-	switch sel_operation{
-
-		case 1:
-
-			fmt.Println("Notes:")
-
-		case 2:
-
-			fmt.Println("Enter the note text:")
-
-		case 3:
-
-			fmt.Println("Enter the number of note to remove or 0 to cancel:")
-
-		default:
-
-			break
+		break
 
 	}
 }

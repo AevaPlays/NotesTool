@@ -4,27 +4,10 @@ import (
 	"fmt"
 	addnote "notestool/add_note"
 	shownotes "notestool/show_notes"
+	"os"
 )
 
-// func printLastNLines(lines []string, num int) []string {
-// 	var printLastNLines []string
-// 	for i := len(lines) - num; i < len(lines); i++ {
-// 		printLastNLines = append(printLastNLines, lines[i])
-// 	}
-// 	return printLastNLines
-// }
-
 func main() {
-	collectionName := "myfile"
-
-	shownotes.ShowNotes(collectionName)
-
-	addnote.AddNote("Hello my friends", collectionName)
-
-	fmt.Println()
-	shownotes.ShowNotes(collectionName)
-	// deletenote.DeleteNote(collectionName, 3)
-
 	var sel_operation int
 
 	fmt.Println("Welcome to the notes tool!")
@@ -53,70 +36,3 @@ func main() {
 
 			//exit
 			break
-
-	}
-}
-
-// $ ./notestool testtag
-// Welcome to the notes tool!
-
-// Select operation:
-// 1. Show notes.
-// 2. Add a not
-// 3. Delete a note.
-// 4. Exit.
-// 1
-
-// Notes:
-// 001 - note one
-// 002 - note two
-
-// Select operation:
-// 1. Show notes.
-// 2. Add a note.
-// 3. Delete a note.
-// 4. Exit.
-// 2
-
-// Enter the note text:
-// note three
-
-// Select operation:
-// 1. Show notes.
-// 2. Add a note.
-// 3. Delete a note.
-// 4. Exit.
-// 1
-
-// Notes:
-// 001 - note one
-// 002 - note two
-// 003 - note three
-
-// Select operation:
-// 1. Show notes.
-// 2. Add a note.
-// 3. Delete a note.
-// 4. Exit.
-// 3
-
-// Enter the number of note to remove or 0 to cancel:
-// 3
-
-// Select operation:
-// 1. Show notes.
-// 2. Add a note.
-// 3. Delete a note.
-// 4. Exit.
-// 1
-
-// Notes:
-// 001 - note one
-// 002 - note two
-
-// Select operation:
-// 1. Show notes.
-// 2. Add a note.
-// 3. Delete a note.
-// 4. Exit.
-// 4
