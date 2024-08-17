@@ -4,8 +4,9 @@ import "fmt"
 
 func Menu() {
 
-	//variables with strings and menu logig with inputs
+	//variables with strings and menu logic with inputs
 	//Amira
+	//I will add more once more functions are made
 
 /*Welcome to the notes tool!
 
