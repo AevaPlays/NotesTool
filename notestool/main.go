@@ -35,16 +35,19 @@ func main() {
 	switch sel_operation{
 
 		case 1:
-
 			//show notes
+			fmt.Println("Notes:")
+			//call add_note function
 
 		case 2:
-
 			//add notes
+			fmt.Println("Enter the note text:")
+			//call show_note function
 
 		case 3:
-
 			//delete notes
+			fmt.Println("Enter the number of note to remove or 0 to cancel:")
+			//call delete_note function
 
 		default:
 
