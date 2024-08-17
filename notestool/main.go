@@ -6,8 +6,13 @@ func main() {
 
 	collectionName := "myfile"
 
+	actions.AddNote("Delete func works", collectionName)
+
 	actions.ShowNotes(collectionName)
-	actions.AddNote("Check", collectionName)
+
+	actions.DeleteNote(collectionName, 6)
+
+	actions.ShowNotes(collectionName)
 
 	// var sel_operation int
 

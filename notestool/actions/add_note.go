@@ -15,7 +15,7 @@ func AddNote(message, collectionName string) {
 
 	defer file.Close()
 
-	msg := []byte("\n" + message)
+	msg := []byte(message)
 	_, err = file.Write(msg)
 	if err != nil {
 		fmt.Println("Can not create, good bye!")

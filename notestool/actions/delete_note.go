@@ -43,5 +43,5 @@ func DeleteNote(collectionName string, noteNumber int) {
 	if errWrite != nil {
 		log.Fatal(err)
 	}
-	fmt.Println("file written successfully.")
+	fmt.Printf("Note %0*d deleted succesfully.\n", 3, noteNumber)
 }
