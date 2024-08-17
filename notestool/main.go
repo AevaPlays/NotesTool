@@ -7,86 +7,32 @@ import (
 	"os"
 )
 
-// func printLastNLines(lines []string, num int) []string {
-// 	var printLastNLines []string
-// 	for i := len(lines) - num; i < len(lines); i++ {
-// 		printLastNLines = append(printLastNLines, lines[i])
-// 	}
-// 	return printLastNLines
-// }
-
 func main() {
-	collectionName := os.Args[1]
+	var sel_operation int
 
-	shownotes.ShowNotes(collectionName)
+	fmt.Println("Welcome to the notes tool!")
+	
+	fmt.Printf("\nSelect operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.")
+	fmt.Scan(&sel_operation)
 
-	addnote.AddNote("Hello my friends", collectionName)
+	switch sel_operation{
 
-	fmt.Println()
-	// shownotes.ShowNotes(collectionName)
-	deletenote.DeleteNote(collectionName, 3)
-}
+		case 1:
+			//show notes
+			fmt.Println("Notes:")
+			//call add_note function
 
-// $ ./notestool testtag
-// Welcome to the notes tool!
+		case 2:
+			//add notes
+			fmt.Println("Enter the note text:")
+			//call show_note function
 
-// Select operation:
-// 1. Show notes.
-// 2. Add a not
-// 3. Delete a note.
-// 4. Exit.
-// 1
+		case 3:
+			//delete notes
+			fmt.Println("Enter the number of note to remove or 0 to cancel:")
+			//call delete_note function
 
-// Notes:
-// 001 - note one
-// 002 - note two
+		default:
 
-// Select operation:
-// 1. Show notes.
-// 2. Add a note.
-// 3. Delete a note.
-// 4. Exit.
-// 2
-
-// Enter the note text:
-// note three
-
-// Select operation:
-// 1. Show notes.
-// 2. Add a note.
-// 3. Delete a note.
-// 4. Exit.
-// 1
-
-// Notes:
-// 001 - note one
-// 002 - note two
-// 003 - note three
-
-// Select operation:
-// 1. Show notes.
-// 2. Add a note.
-// 3. Delete a note.
-// 4. Exit.
-// 3
-
-// Enter the number of note to remove or 0 to cancel:
-// 3
-
-// Select operation:
-// 1. Show notes.
-// 2. Add a note.
-// 3. Delete a note.
-// 4. Exit.
-// 1
-
-// Notes:
-// 001 - note one
-// 002 - note two
-
-// Select operation:
-// 1. Show notes.
-// 2. Add a note.
-// 3. Delete a note.
-// 4. Exit.
-// 4
+			//exit
+			break
