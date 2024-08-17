@@ -20,7 +20,7 @@ To use the Notes Tool, follow these steps:
 1. **Run the Program:**
 
     ```bash
-    $ ./notestool [COLLECTION_NAME]
+    $ ./notestool
     ```
 
 2. **Select Operation:**
