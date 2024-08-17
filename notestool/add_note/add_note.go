@@ -2,7 +2,6 @@ package addnote
 
 import (
 	"fmt"
-	"log"
 	"os"
 )
 
@@ -11,7 +10,7 @@ func AddNote(message, collectionName string) {
 	//function that creates note and save it to the existing collection file
 	file, err := os.OpenFile(fileName, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0777)
 	if err != nil {
-		log.Fatal(err)
+		fmt.Println("Can not read, good bye!")
 	}
 
 	defer file.Close()
@@ -19,7 +18,7 @@ func AddNote(message, collectionName string) {
 	msg := []byte("\n" + message)
 	_, err = file.Write(msg)
 	if err != nil {
-		log.Fatal(err)
+		fmt.Println("Can not create, good bye!")
 	}
 
 	fmt.Println("Note added succesfully")
