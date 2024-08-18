@@ -9,15 +9,18 @@ import (
 )
 
 func main() {
-	welcomeMessage := "Welcome to the notes tool!"
-	mainMenu := "Select operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.\n"
-	enterText := "Enter the note text:"
-	invalidInput := "\nWrong choise. try again!\n"
-	wrongFile := "This is not a collection. Do not trick me\n"
+	welcomeMessage := utils.Green("Welcome to the notes tool!")
+	mainMenu := utils.Green("Select operation:\n") + utils.Yellow("1. Show notes.\n2. Add a note.\n3. Delete a note.\n") +
+		utils.Red("4. Exit.\n")
+	enterText := utils.Green("Enter the note text:")
+	enterHeading := utils.Green("Enter heading of your note:")
+	invalidInput := utils.Red("\nWrong choise. try again!\n")
+	wrongFile := utils.Red("This is not a collection. Do not trick me\n")
 
 	collectionName := utils.Arguments()
+
 	if collectionName == "" {
-		fmt.Println("Collection name is not recognized")
+		fmt.Println(utils.Red("Collection name is not recognized"))
 		return
 	}
 
@@ -30,7 +33,7 @@ func main() {
 			fmt.Println(welcomeMessage)
 			fmt.Println()
 		}
-		count++
+		count = 1
 		fmt.Println(mainMenu)
 
 		sel_operation := input.Scanner()
@@ -42,9 +45,11 @@ func main() {
 
 		case "2":
 			utils.Clear()
+			fmt.Println(enterHeading)
+			heading := input.Scanner()
 			fmt.Println(enterText)
 			message := input.Scanner()
-			actions.AddNote(message, collectionName)
+			actions.AddNote(heading, message, collectionName)
 
 		case "3":
 			utils.Clear()
@@ -65,5 +70,6 @@ func main() {
 	}
 	if emptyLine {
 		fmt.Println(wrongFile)
+		return
 	}
 }

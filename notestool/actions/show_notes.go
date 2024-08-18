@@ -11,9 +11,10 @@ func ShowNotes(collectionName string) {
 	utils.Clear()
 
 	filepath := collectionName + ".txt"
+
 	file, err := os.Open(filepath)
 	if err != nil {
-		NotExist(collectionName)
+		utils.NotExist(collectionName)
 		return
 	}
 
@@ -24,18 +25,16 @@ func ShowNotes(collectionName string) {
 
 	}
 	if err := scanner.Err(); err != nil {
-		fmt.Println("Error reading file:", err)
+		fmt.Println(utils.Red("Error reading file:"), err)
 	}
 
-	// print the last 3 lines of the file
-	// printLastNLines := printLastNLines(lines, 5)
 	if len(lines) == 1 {
-		fmt.Println("Collection is empty.")
+		fmt.Println(utils.Red("Collection is empty."))
 		fmt.Println()
 		defer file.Close()
 		return
 	}
-	fmt.Println("Notes:")
+	fmt.Println(utils.Green("Notes:"))
 	fmt.Println()
 
 	for i, line := range lines[1:] {
@@ -46,7 +45,6 @@ func ShowNotes(collectionName string) {
 		}
 	}
 	fmt.Println()
-	defer file.Close()
 }
 
 //function that shows notes saved in file

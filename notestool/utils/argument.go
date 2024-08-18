@@ -14,3 +14,5 @@ func Arguments() string {
 	collectionName = collectionName[:len(collectionName)-1]
 	return collectionName
 }
+
+// my notes my_notes
