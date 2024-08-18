@@ -21,7 +21,7 @@ func DeleteNote(collectionName string, noteNumber int) {
 	defer file.Close()
 
 	var lines []string
-	lineNumber := 1
+	lineNumber := 0
 	scanner := bufio.NewScanner(file)
 	for scanner.Scan() {
 		if lineNumber != noteNumber {
@@ -46,8 +46,9 @@ func DeleteNote(collectionName string, noteNumber int) {
 	}
 	utils.Clear()
 
-	if len(data) == 0 { //to remove emty collection
+	if len(data) == 1 { //to remove emty collection
 		fmt.Printf("Collection %v is empty now.\n", collectionName)
+		//press 0 to delete it
 		fmt.Println()
 	} else {
 		fmt.Printf("Note %0*d deleted succesfully.\n", 3, noteNumber)

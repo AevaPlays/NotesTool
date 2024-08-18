@@ -35,13 +35,14 @@ func ShowNotes(collectionName string) {
 		fmt.Println()
 		return
 	}
-	for i, line := range lines {
+	for i, line := range lines[1:] {
 		number := fmt.Sprintf("%0*d - ", 3, i+1)
 		fmt.Println(number + utils.Reverse(line))
 		if i == len(lines)-1 {
 			fmt.Println()
 		}
 	}
+	fmt.Println()
 }
 
 //function that shows notes saved in file

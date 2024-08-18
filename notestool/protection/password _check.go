@@ -12,12 +12,13 @@ func PasCheck(collectionName string) bool {
 	access := false
 	fmt.Printf("Please enter password for %v:\n", collectionName)
 	password := input.Scanner()
+	password = collectionName + password
 
-	filepath := "../protection/key.txt"
+	filepath := collectionName + ".txt"
 	file, err := os.Open(filepath)
 	if err != nil {
 		//
-		return false
+		fmt.Println("Can't open.")
 	}
 	defer file.Close()
 
@@ -27,6 +28,7 @@ func PasCheck(collectionName string) bool {
 		lines = append(lines, scanner.Text())
 
 	}
+
 	if err := scanner.Err(); err != nil {
 		fmt.Println("Error reading file:", err)
 	}
@@ -38,12 +40,10 @@ func PasCheck(collectionName string) bool {
 		return false
 	}
 
-	for _, line := range lines {
-		if password == Decrypt_rot13(line) {
-			access = true
-		}
-
+	if password == Decrypt_rot13(lines[0]) {
+		// fmt.Println(lines)
+		return true
 	}
-	return access
 
+	return access
 }

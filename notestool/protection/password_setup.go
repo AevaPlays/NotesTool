@@ -11,20 +11,12 @@ func PasSetUp(collectionName string) {
 	utils.Clear()
 	password := "xxxx"
 	//check and create
-	// collName := collectionName + ".txt"
-
-	// collFile, err1 := os.OpenFile(collName, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0777)
-	// if err1 != nil {
-	// 	fmt.Println("Can not read, good bye!")
-	// }
-
-	// defer collFile.Close()
-
 	for {
 		fmt.Printf("You are creating new collection %v\nPlease create a password for it:\n", collectionName)
 
 		password = input.Scanner() //add filter for it
-		fmt.Print("\n Please repeat the password:\n")
+		utils.Clear()
+		fmt.Print("\nPlease repeat the password:\n")
 		password2 := input.Scanner()
 
 		if password == password2 {
@@ -35,17 +27,17 @@ func PasSetUp(collectionName string) {
 		}
 	}
 
-	fileName := "../protection/key.txt" //for test
+	fileName := collectionName + ".txt" //for test
 
-	file, err := os.OpenFile(fileName, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0777)
+	file, err := os.OpenFile(fileName, os.O_CREATE|os.O_WRONLY, 0777)
 	if err != nil {
 		fmt.Println("Can not read, good bye!")
 	}
 
 	defer file.Close()
 
-	password = Encrypt_rot13(password)
-	msg := []byte(password + "\n")
+	key := Encrypt_rot13(collectionName + password)
+	msg := []byte(key + "\n")
 
 	_, err = file.Write(msg)
 	if err != nil {

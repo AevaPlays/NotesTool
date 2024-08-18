@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"notestool/actions"
 	"notestool/input"
+	"notestool/protection"
 	"notestool/utils"
 	"os"
 )
@@ -16,9 +17,11 @@ func main() {
 		collectionName += x + "_"
 	}
 	collectionName = collectionName[:len(collectionName)-1]
-
-	// utils.Clear()
-	//password create or password check
+	if utils.FileCheck(collectionName) {
+		protection.PasCheck(collectionName)
+	} else {
+		protection.PasSetUp(collectionName)
+	}
 
 	utils.Clear()
 	fmt.Println("Welcome to the notes tool!")
