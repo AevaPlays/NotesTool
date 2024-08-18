@@ -16,6 +16,10 @@ func main() {
 	wrongFile := "This is not a collection. Do not trick me\n"
 
 	collectionName := utils.Arguments()
+	if collectionName == "" {
+		fmt.Println("Collection name is not recognized")
+		return
+	}
 
 	acess, emptyLine := protection.Password(collectionName)
 	count := 0
