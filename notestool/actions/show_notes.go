@@ -1,23 +1,21 @@
-package shownote
+package actions
 
 import (
 	"bufio"
 	"fmt"
+	"notestool/utils"
 	"os"
 )
 
 func ShowNotes(collectionName string) {
-
-	//probably we do not need that message
-	errorMessage := fmt.Sprintf("Collection %v does not exist.\n", collectionName)
+	utils.Clear()
 
 	filepath := collectionName + ".txt"
 	file, err := os.Open(filepath)
 	if err != nil {
-		fmt.Println(errorMessage)
+		NotExist(collectionName)
 		return
 	}
-	defer file.Close()
 
 	var lines []string
 	scanner := bufio.NewScanner(file)
@@ -31,13 +29,24 @@ func ShowNotes(collectionName string) {
 
 	// print the last 3 lines of the file
 	// printLastNLines := printLastNLines(lines, 5)
-	for i, line := range lines {
+	if len(lines) == 1 {
+		fmt.Println("Collection is empty.")
+		fmt.Println()
+		defer file.Close()
+		return
+	}
+	fmt.Println("Notes:")
+	fmt.Println()
+
+	for i, line := range lines[1:] {
 		number := fmt.Sprintf("%0*d - ", 3, i+1)
-		fmt.Println(number + line)
+		fmt.Println(number + utils.Reverse(line))
 		if i == len(lines)-1 {
 			fmt.Println()
 		}
 	}
+	fmt.Println()
+	defer file.Close()
 }
 
 //function that shows notes saved in file
