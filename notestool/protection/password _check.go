@@ -25,18 +25,17 @@ func PasCheck(collectionName string) (bool, bool) {
 	for scanner.Scan() {
 		lines = append(lines, scanner.Text())
 	}
-
-	key := ""
-	if len(lines[0]) > len(collectionName) {
-		key = lines[0][:len(collectionName)]
+	//can't handle random files
+	var key string
+	firstLine := lines[0]
+	if len(firstLine) > len(collectionName) {
+		key = firstLine[:len(collectionName)]
 	}
-
-	if len(lines) == 0 || len(lines[0]) <= len(collectionName) || key != collectionName {
+	if len(lines) == 0 || key != Encrypt_rot13(collectionName) {
 		utils.Clear()
-		fmt.Println("Error. Cant find the key! File is not a collection.")
+		fmt.Println("Key not found.")
 		fmt.Println()
 		return false, true
-
 	}
 
 	if collectionName+def == Decrypt_rot13(lines[0]) {

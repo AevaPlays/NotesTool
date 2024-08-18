@@ -11,7 +11,7 @@ import (
 
 func DeleteNote(collectionName string) bool {
 	//Reading lines
-	noteNumber := 0
+	noteNumber := -1
 	filepath := collectionName + ".txt"
 	file, errOpen := os.Open(filepath)
 	if errOpen != nil {

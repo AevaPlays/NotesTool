@@ -12,12 +12,15 @@ func main() {
 	collectionName := utils.Arguments()
 
 	acess, emptyLine := protection.Password(collectionName)
-
+	count := 0
 	utils.Clear()
-
-	fmt.Println("Welcome to the notes tool!")
-	fmt.Println()
 	for acess && !emptyLine {
+
+		if count == 0 {
+			fmt.Println("Welcome to the notes tool!")
+			fmt.Println()
+		}
+		count++
 		fmt.Printf("Select operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.\n")
 
 		sel_operation := input.Scanner()
@@ -25,8 +28,6 @@ func main() {
 		switch sel_operation {
 
 		case "1":
-
-			fmt.Println("Notes:")
 			actions.ShowNotes(collectionName)
 
 		case "2":
@@ -36,7 +37,6 @@ func main() {
 			actions.AddNote(message, collectionName)
 
 		case "3":
-			// var noteNumber int
 			utils.Clear()
 			if !actions.DeleteNote(collectionName) {
 				return

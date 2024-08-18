@@ -7,7 +7,7 @@ import (
 
 func Password(collectionName string) (bool, bool) {
 	acess := false
-	emptyLine := true
+	emptyLine := false
 
 	if utils.FileCheck(collectionName) {
 		for {
@@ -24,7 +24,7 @@ func Password(collectionName string) (bool, bool) {
 		}
 	} else {
 		PasSetUp(collectionName)
-		acess = true
+		acess, emptyLine = true, false
 	}
 	return acess, emptyLine
 }
