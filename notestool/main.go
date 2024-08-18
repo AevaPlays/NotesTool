@@ -13,20 +13,32 @@ func main() {
 
 	args := os.Args[1:]
 	var collectionName string
+	var acess bool
 	for _, x := range args {
 		collectionName += x + "_"
 	}
 	collectionName = collectionName[:len(collectionName)-1]
+
 	if utils.FileCheck(collectionName) {
-		protection.PasCheck(collectionName)
+		for {
+			acess = protection.PasCheck(collectionName)
+			if acess {
+				break
+			} else {
+				fmt.Println("\nWrong password!!")
+				fmt.Println()
+			}
+		}
 	} else {
 		protection.PasSetUp(collectionName)
+		acess = true
 	}
 
 	utils.Clear()
+
 	fmt.Println("Welcome to the notes tool!")
 	fmt.Println()
-	for {
+	for acess {
 		fmt.Printf("Select operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.\n")
 
 		sel_operation := input.Scanner()
