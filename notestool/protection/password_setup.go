@@ -12,18 +12,22 @@ func PasSetUp(collectionName string) {
 	password := "xxxx"
 	//check and create
 	for {
-		fmt.Printf("You are creating new collection %v\nPlease create a password for it:\n", collectionName)
+		fmt.Printf("You are creating new collection %v\nPlease create a password for it.\nIf you do not want use password type 0000.\n", collectionName)
 
 		password = input.Scanner() //add filter for it
 		utils.Clear()
-		fmt.Print("\nPlease repeat the password:\n")
-		password2 := input.Scanner()
-
-		if password == password2 {
+		if password == "0000" {
 			break
 		} else {
-			utils.Clear()
-			fmt.Println("\n Passwords do not match. Please try again or exit.(Ctrl + C)")
+			fmt.Print("\nPlease repeat the password:\n")
+			password2 := input.Scanner()
+
+			if password == password2 {
+				break
+			} else {
+				utils.Clear()
+				fmt.Println("\n Passwords do not match. Please try again or exit.(Ctrl + C)")
+			}
 		}
 	}
 

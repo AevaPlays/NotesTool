@@ -10,14 +10,12 @@ import (
 
 func PasCheck(collectionName string) bool {
 	access := false
-	fmt.Printf("Please enter password for %v:\n", collectionName)
-	password := input.Scanner()
-	password = collectionName + password
+	def := "0000"
 
 	filepath := collectionName + ".txt"
+
 	file, err := os.Open(filepath)
 	if err != nil {
-		//
 		fmt.Println("Can't open.")
 	}
 	defer file.Close()
@@ -26,11 +24,6 @@ func PasCheck(collectionName string) bool {
 	scanner := bufio.NewScanner(file)
 	for scanner.Scan() {
 		lines = append(lines, scanner.Text())
-
-	}
-
-	if err := scanner.Err(); err != nil {
-		fmt.Println("Error reading file:", err)
 	}
 
 	if len(lines) == 0 {
@@ -40,8 +33,19 @@ func PasCheck(collectionName string) bool {
 		return false
 	}
 
+	if collectionName+def == Decrypt_rot13(lines[0]) {
+		return true
+	}
+
+	if err := scanner.Err(); err != nil {
+		fmt.Println("Error reading file:", err)
+	}
+
+	fmt.Printf("Please enter password for %v:\n", collectionName)
+	password := input.Scanner()
+	password = collectionName + password
+
 	if password == Decrypt_rot13(lines[0]) {
-		// fmt.Println(lines)
 		return true
 	}
 

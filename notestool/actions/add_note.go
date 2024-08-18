@@ -25,7 +25,7 @@ func AddNote(message, collectionName string) {
 		fmt.Println("Can not create, good bye!")
 	}
 	utils.Clear()
-	fmt.Println("\nNote added succesfully")
+	fmt.Println("Note added succesfully")
 	fmt.Println()
 
 }
