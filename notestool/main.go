@@ -10,29 +10,14 @@ import (
 )
 
 func main() {
-
 	args := os.Args[1:]
 	var collectionName string
-	var acess bool
 	for _, x := range args {
 		collectionName += x + "_"
 	}
 	collectionName = collectionName[:len(collectionName)-1]
 
-	if utils.FileCheck(collectionName) {
-		for {
-			acess = protection.PasCheck(collectionName)
-			if acess {
-				break
-			} else {
-				fmt.Println("\nWrong password!!")
-				fmt.Println()
-			}
-		}
-	} else {
-		protection.PasSetUp(collectionName)
-		acess = true
-	}
+	acess := protection.Password(collectionName)
 
 	utils.Clear()
 
