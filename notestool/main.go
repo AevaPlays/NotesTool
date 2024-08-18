@@ -9,6 +9,12 @@ import (
 )
 
 func main() {
+	welcomeMessage := "Welcome to the notes tool!"
+	mainMenu := "Select operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.\n"
+	enterText := "Enter the note text:"
+	invalidInput := "\nWrong choise. try again!\n"
+	wrongFile := "This is not a collection. Do not trick me\n"
+
 	collectionName := utils.Arguments()
 
 	acess, emptyLine := protection.Password(collectionName)
@@ -17,11 +23,11 @@ func main() {
 	for acess && !emptyLine {
 
 		if count == 0 {
-			fmt.Println("Welcome to the notes tool!")
+			fmt.Println(welcomeMessage)
 			fmt.Println()
 		}
 		count++
-		fmt.Printf("Select operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.\n")
+		fmt.Println(mainMenu)
 
 		sel_operation := input.Scanner()
 
@@ -32,7 +38,7 @@ func main() {
 
 		case "2":
 			utils.Clear()
-			fmt.Println("Enter the note text:")
+			fmt.Println(enterText)
 			message := input.Scanner()
 			actions.AddNote(message, collectionName)
 
@@ -48,12 +54,12 @@ func main() {
 
 		default:
 			utils.Clear()
-			fmt.Print("\nWrong choise. try again!\n")
+			fmt.Print(invalidInput)
 			fmt.Println()
 		}
 
 	}
 	if emptyLine {
-		fmt.Println("This is not a collection. this is smth else.")
+		fmt.Println(wrongFile)
 	}
 }
