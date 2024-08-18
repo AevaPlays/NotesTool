@@ -9,14 +9,14 @@ import (
 	"strconv"
 )
 
-func DeleteNote(collectionName string) {
+func DeleteNote(collectionName string) bool {
 	//Reading lines
-	var noteNumber int
+	noteNumber := 0
 	filepath := collectionName + ".txt"
 	file, errOpen := os.Open(filepath)
 	if errOpen != nil {
 		NotExist(collectionName)
-		return
+		return false
 	}
 	defer file.Close()
 
@@ -27,7 +27,7 @@ func DeleteNote(collectionName string) {
 	}
 	amount := len(lines) - 1
 	//handling input
-	for {
+	for amount > 0 {
 		fmt.Printf("You have %v notes. Enter the number of note to remove or 0 to cancel:\n", amount)
 		xxx, err3 := strconv.Atoi(input.Scanner())
 		noteNumber = xxx
@@ -38,7 +38,7 @@ func DeleteNote(collectionName string) {
 		} else if noteNumber > 0 && noteNumber <= amount {
 			break
 		} else if noteNumber == 0 {
-			return
+			return true
 		} else {
 			utils.Clear()
 			fmt.Println("Wrong number. Please try again.")
@@ -70,13 +70,26 @@ func DeleteNote(collectionName string) {
 	}
 	utils.Clear()
 
-	if len(data) == 1 { //to remove emty collection
+	if amount == 0 { //to remove emty collection
 		fmt.Printf("Collection %v is empty now.\n", collectionName)
-		//press 0 to delete it
-		fmt.Println()
+		for {
+			fmt.Printf("If you want to delete empty collection type %v or enter anything else.\n", collectionName)
+			answer := input.Scanner()
+			if answer == collectionName {
+				err := os.Remove(filepath)
+				if err != nil {
+					fmt.Println(err)
+				}
+				fmt.Printf("Collection %v deleted. Program ends.\nThank you\n", collectionName)
+				return false
+			} else {
+				return true
+			}
+		}
 	} else {
-		fmt.Printf("Note %0*d deleted succesfully. You have %v notes left.\n", 3, noteNumber, amount-2)
+		fmt.Printf("Note %0*d deleted succesfully. You have %v notes left.\n", 3, noteNumber, amount)
 		fmt.Println()
-	}
 
+	}
+	return true
 }

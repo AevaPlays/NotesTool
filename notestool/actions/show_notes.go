@@ -29,7 +29,7 @@ func ShowNotes(collectionName string) {
 
 	// print the last 3 lines of the file
 	// printLastNLines := printLastNLines(lines, 5)
-	if len(lines) == 0 {
+	if len(lines) == 1 {
 		fmt.Println("Collection is empty.")
 		fmt.Println()
 		defer file.Close()

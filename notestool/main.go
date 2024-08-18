@@ -38,7 +38,9 @@ func main() {
 		case "3":
 			// var noteNumber int
 			utils.Clear()
-			actions.DeleteNote(collectionName)
+			if !actions.DeleteNote(collectionName) {
+				return
+			}
 
 		case "4":
 
