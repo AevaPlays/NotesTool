@@ -13,6 +13,7 @@ func Password(collectionName string) bool {
 			if acess {
 				break
 			} else {
+				utils.Clear()
 				fmt.Println("\nWrong password!!")
 				fmt.Println()
 			}
