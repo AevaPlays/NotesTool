@@ -61,5 +61,6 @@ func main() {
 	}
 	if emptyLine {
 		fmt.Println(wrongFile)
+
 	}
 }
