@@ -18,7 +18,7 @@ func Password(collectionName string) (bool, bool) {
 				return false, true
 			} else {
 				utils.Clear()
-				fmt.Println("\nWrong password!!")
+				fmt.Println(utils.Red("\nWrong password!!"))
 				fmt.Println()
 			}
 		}

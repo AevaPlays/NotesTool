@@ -16,7 +16,7 @@ func PasCheck(collectionName string) (bool, bool) {
 
 	file, err := os.Open(filepath)
 	if err != nil {
-		fmt.Println("Can't open.")
+		fmt.Println(utils.Red("Can't open."))
 	}
 	defer file.Close()
 
@@ -46,7 +46,7 @@ func PasCheck(collectionName string) (bool, bool) {
 		fmt.Println("Error reading file:", err)
 	}
 
-	fmt.Printf("Please enter password for %v:\n", collectionName)
+	fmt.Printf(utils.Green("Please enter password for %v:\n"), collectionName)
 	password := input.Scanner()
 	password = collectionName + password
 
