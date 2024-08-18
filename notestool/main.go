@@ -6,16 +6,10 @@ import (
 	"notestool/input"
 	"notestool/protection"
 	"notestool/utils"
-	"os"
 )
 
 func main() {
-	args := os.Args[1:]
-	var collectionName string
-	for _, x := range args {
-		collectionName += x + "_"
-	}
-	collectionName = collectionName[:len(collectionName)-1]
+	collectionName := utils.Arguments()
 
 	acess := protection.Password(collectionName)
 
@@ -42,11 +36,9 @@ func main() {
 			actions.AddNote(message, collectionName)
 
 		case "3":
-			var noteNumber int
+			// var noteNumber int
 			utils.Clear()
-			fmt.Println("Enter the number of note to remove or 0 to cancel:")
-			fmt.Sscanf(input.Scanner(), "%d", &noteNumber) //add wrong input handler
-			actions.DeleteNote(collectionName, noteNumber)
+			actions.DeleteNote(collectionName)
 
 		case "4":
 

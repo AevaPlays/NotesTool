@@ -3,15 +3,14 @@ package actions
 import (
 	"bufio"
 	"fmt"
+	"notestool/input"
 	"notestool/utils"
 	"os"
+	"strconv"
 )
 
-func DeleteNote(collectionName string, noteNumber int) {
-	if noteNumber == 0 {
-		return
-	}
-
+func DeleteNote(collectionName string) {
+	var noteNumber int
 	filepath := collectionName + ".txt"
 	file, errOpen := os.Open(filepath)
 	if errOpen != nil {
@@ -21,24 +20,49 @@ func DeleteNote(collectionName string, noteNumber int) {
 	defer file.Close()
 
 	var lines []string
-	lineNumber := 0
 	scanner := bufio.NewScanner(file)
 	for scanner.Scan() {
-		if lineNumber != noteNumber {
-			lines = append(lines, scanner.Text())
-		}
-		lineNumber++
+		lines = append(lines, scanner.Text())
 	}
+	amount := len(lines) - 1
+
+	for {
+		fmt.Printf("You have %v notes. Enter the number of note to remove or 0 to cancel:\n", amount)
+		xxx, err3 := strconv.Atoi(input.Scanner())
+		noteNumber = xxx
+		if err3 != nil {
+			utils.Clear()
+			fmt.Println("Not a number. Please try again.")
+			continue
+		} else if noteNumber > 0 && noteNumber <= amount {
+			break
+		} else if noteNumber == 0 {
+			return
+		} else {
+			utils.Clear()
+			fmt.Println("Wrong number. Please try again.")
+		}
+		// handle numbers
+
+	}
+
+	var newLines []string
+	for i, number := range lines {
+		if i != noteNumber || i != 0 {
+			newLines = append(newLines, number)
+		}
+	}
+
 	if errScan := scanner.Err(); errScan != nil {
 		fmt.Println("Error reading file:", errScan)
 	}
 
-	var newLines string
-	for _, line := range lines {
-		newLines += line + "\n"
+	var newData string
+	for _, line := range newLines {
+		newData += line + "\n"
 	}
 	var data []byte
-	data = append(data, []byte(newLines)...)
+	data = append(data, []byte(newData)...)
 
 	errWrite := os.WriteFile(filepath, data, 0777)
 	if errWrite != nil {
