@@ -11,13 +11,13 @@ import (
 func main() {
 	collectionName := utils.Arguments()
 
-	acess := protection.Password(collectionName)
+	acess, emptyLine := protection.Password(collectionName)
 
 	utils.Clear()
 
 	fmt.Println("Welcome to the notes tool!")
 	fmt.Println()
-	for acess {
+	for acess && !emptyLine {
 		fmt.Printf("Select operation:\n1. Show notes.\n2. Add a note.\n3. Delete a note.\n4. Exit.\n")
 
 		sel_operation := input.Scanner()
@@ -52,5 +52,8 @@ func main() {
 			fmt.Println()
 		}
 
+	}
+	if emptyLine {
+		fmt.Println("This is not a collection. this is smth else.")
 	}
 }

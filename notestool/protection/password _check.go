@@ -8,8 +8,8 @@ import (
 	"os"
 )
 
-func PasCheck(collectionName string) bool {
-	access := false
+func PasCheck(collectionName string) (bool, bool) {
+	// acess, emptyLine
 	def := "0000"
 
 	filepath := collectionName + ".txt"
@@ -26,15 +26,21 @@ func PasCheck(collectionName string) bool {
 		lines = append(lines, scanner.Text())
 	}
 
-	if len(lines) == 0 {
+	key := ""
+	if len(lines[0]) > len(collectionName) {
+		key = lines[0][:len(collectionName)]
+	}
+
+	if len(lines) == 0 || len(lines[0]) <= len(collectionName) || key != collectionName {
 		utils.Clear()
-		fmt.Println("Error. Cant find the key!")
+		fmt.Println("Error. Cant find the key! File is not a collection.")
 		fmt.Println()
-		return false
+		return false, true
+
 	}
 
 	if collectionName+def == Decrypt_rot13(lines[0]) {
-		return true
+		return true, false
 	}
 
 	if err := scanner.Err(); err != nil {
@@ -46,8 +52,8 @@ func PasCheck(collectionName string) bool {
 	password = collectionName + password
 
 	if password == Decrypt_rot13(lines[0]) {
-		return true
+		return true, false
 	}
 
-	return access
+	return false, false
 }

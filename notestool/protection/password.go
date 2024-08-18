@@ -5,13 +5,17 @@ import (
 	"notestool/utils"
 )
 
-func Password(collectionName string) bool {
+func Password(collectionName string) (bool, bool) {
 	acess := false
+	emptyLine := true
+
 	if utils.FileCheck(collectionName) {
 		for {
-			acess = PasCheck(collectionName)
+			acess, emptyLine = PasCheck(collectionName)
 			if acess {
 				break
+			} else if emptyLine {
+				return false, true
 			} else {
 				utils.Clear()
 				fmt.Println("\nWrong password!!")
@@ -22,5 +26,5 @@ func Password(collectionName string) bool {
 		PasSetUp(collectionName)
 		acess = true
 	}
-	return acess
+	return acess, emptyLine
 }
