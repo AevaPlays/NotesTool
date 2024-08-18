@@ -16,7 +16,6 @@ func ShowNotes(collectionName string) {
 		NotExist(collectionName)
 		return
 	}
-	defer file.Close()
 
 	var lines []string
 	scanner := bufio.NewScanner(file)
@@ -33,6 +32,7 @@ func ShowNotes(collectionName string) {
 	if len(lines) == 0 {
 		fmt.Println("Collection is empty.")
 		fmt.Println()
+		defer file.Close()
 		return
 	}
 	for i, line := range lines[1:] {
@@ -43,6 +43,7 @@ func ShowNotes(collectionName string) {
 		}
 	}
 	fmt.Println()
+	defer file.Close()
 }
 
 //function that shows notes saved in file

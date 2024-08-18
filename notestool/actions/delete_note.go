@@ -10,6 +10,7 @@ import (
 )
 
 func DeleteNote(collectionName string) {
+	//Reading lines
 	var noteNumber int
 	filepath := collectionName + ".txt"
 	file, errOpen := os.Open(filepath)
@@ -25,7 +26,7 @@ func DeleteNote(collectionName string) {
 		lines = append(lines, scanner.Text())
 	}
 	amount := len(lines) - 1
-
+	//handling input
 	for {
 		fmt.Printf("You have %v notes. Enter the number of note to remove or 0 to cancel:\n", amount)
 		xxx, err3 := strconv.Atoi(input.Scanner())
@@ -42,13 +43,12 @@ func DeleteNote(collectionName string) {
 			utils.Clear()
 			fmt.Println("Wrong number. Please try again.")
 		}
-		// handle numbers
-
 	}
 
+	//rewriting notes without deleted line
 	var newLines []string
 	for i, number := range lines {
-		if i != noteNumber || i != 0 {
+		if i != noteNumber {
 			newLines = append(newLines, number)
 		}
 	}
@@ -75,7 +75,7 @@ func DeleteNote(collectionName string) {
 		//press 0 to delete it
 		fmt.Println()
 	} else {
-		fmt.Printf("Note %0*d deleted succesfully.\n", 3, noteNumber)
+		fmt.Printf("Note %0*d deleted succesfully. You have %v notes left.\n", 3, noteNumber, amount-2)
 		fmt.Println()
 	}
 
